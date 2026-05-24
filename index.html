@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Salvador — Tierra de Volcanes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ── */
+    :root {
+      --azul:     #003F5C;
+      --azul-mid: #005F8C;
+      --dorado:   #E8A838;
+      --crema:    #FAF6EE;
+      --texto:    #1A1A1A;
+      --gris:     #6B7280;
+      --blanco:   #FFFFFF;
+      --sombra:   0 8px 32px rgba(0,63,92,.15);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+    img { display: block; width: 100%; object-fit: cover; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ══════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════ */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--azul);
+      padding: 0 2rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,.3);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 68px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .logo-flag { font-size: 1.6rem; }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--blanco);
+      letter-spacing: .03em;
+    }
+    .logo-text span { color: var(--dorado); }
+    nav ul {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    nav ul a {
+      color: rgba(255,255,255,.8);
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: color .25s;
+    }
+    nav ul a:hover { color: var(--dorado); }
+
+    /* Hamburger */
+    .menu-toggle {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .menu-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--blanco);
+      transition: transform .3s, opacity .3s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(0,63,92,.75) 0%, rgba(0,30,50,.55) 60%),
+        url('https://images.unsplash.com/photo-1598887142487-3c854a0b9d4f?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+    }
+    .hero-content { max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--dorado);
+      color: var(--azul);
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeDown .8s ease both;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--blanco);
+      line-height: 1.1;
+      animation: fadeDown .9s .15s ease both;
+    }
+    .hero-content h1 em {
+      font-style: italic; color: var(--dorado);
+    }
+    .hero-content p {
+      color: rgba(255,255,255,.85);
+      font-size: 1.1rem; font-weight: 300;
+      margin: 1.25rem 0 2.5rem;
+      animation: fadeDown .9s .3s ease both;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--dorado);
+      color: var(--azul);
+      font-weight: 600; font-size: .95rem;
+      padding: .85rem 2.2rem; border-radius: 4px;
+      letter-spacing: .04em;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      animation: fadeDown .9s .45s ease both;
+    }
+    .btn-primary:hover {
+      background: #f5bc50;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(232,168,56,.5);
+    }
+
+    /* ══════════════════════════════════
+       SECTION WRAPPER
+    ══════════════════════════════════ */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--dorado);
+      display: block; margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--azul);
+      margin-bottom: 1rem;
+    }
+    .section-lead {
+      color: var(--gris);
+      font-size: 1rem; max-width: 600px;
+    }
+    .section-head { margin-bottom: 3rem; }
+
+    /* ══════════════════════════════════
+       GALERÍA — CSS GRID
+    ══════════════════════════════════ */
+    #galeria { background: var(--blanco); }
+    .grid-galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.25,.8,.25,1),
+                  box-shadow .35s cubic-bezier(.25,.8,.25,1);
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0,63,92,.2);
+    }
+    .card-img { height: 220px; position: relative; }
+    .card-img img { height: 100%; transition: transform .5s ease; }
+    .card:hover .card-img img { transform: scale(1.07); }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--dorado);
+      color: var(--azul);
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .25rem .7rem; border-radius: 999px;
+    }
+    .card-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--azul);
+      margin-bottom: .4rem;
+    }
+    .card-body p { font-size: .88rem; color: var(--gris); }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .8rem 1.4rem;
+      border-top: 1px solid #EEE;
+      font-size: .82rem; color: var(--gris);
+    }
+    .card-footer .rating { color: var(--dorado); font-weight: 600; }
+    .card-footer button {
+      background: var(--azul); color: var(--blanco);
+      border: none; cursor: pointer;
+      padding: .35rem .9rem; border-radius: 4px;
+      font-size: .8rem; font-family: 'Outfit', sans-serif;
+      transition: background .2s;
+    }
+    .card-footer button:hover { background: var(--azul-mid); }
+
+    /* ══════════════════════════════════
+       INFORMACIÓN — FLEXBOX
+    ══════════════════════════════════ */
+    #info { background: var(--azul); }
+    #info .section-title,
+    #info .section-label { color: var(--blanco); }
+    #info .section-lead  { color: rgba(255,255,255,.7); }
+    .info-grid {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .info-card {
+      flex: 1 1 220px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: 1.8rem 1.5rem;
+      transition: background .3s;
+    }
+    .info-card:hover { background: rgba(255,255,255,.13); }
+    .info-icon { font-size: 2rem; margin-bottom: .75rem; }
+    .info-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--dorado); font-size: 1.05rem;
+      margin-bottom: .4rem;
+    }
+    .info-card p { color: rgba(255,255,255,.75); font-size: .88rem; }
+
+    /* ══════════════════════════════════
+       MAPA INTERACTIVO (JS)
+    ══════════════════════════════════ */
+    #mapa { background: var(--crema); }
+    .mapa-wrapper {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+    }
+    .mapa-svg-wrap {
+      flex: 1 1 340px;
+      background: var(--blanco);
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      position: relative;
+    }
+    .mapa-info {
+      flex: 1 1 260px;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .region-btn {
+      background: var(--blanco);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: .9rem 1.2rem;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-size: .9rem; font-weight: 500;
+      text-align: left;
+      box-shadow: var(--sombra);
+      transition: border-color .25s, background .25s;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .region-btn.active,
+    .region-btn:hover {
+      border-color: var(--dorado);
+      background: #FFFBF0;
+    }
+    .region-btn .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .region-detail {
+      background: var(--azul);
+      color: var(--blanco);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      margin-top: auto;
+      min-height: 120px;
+    }
+    .region-detail h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--dorado);
+      margin-bottom: .5rem;
+    }
+    .region-detail p { font-size: .88rem; opacity: .85; }
+
+    /* ══════════════════════════════════
+       FOOTER — FLEXBOX
+    ══════════════════════════════════ */
+    footer {
+      background: #001E30;
+      padding: 3rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--blanco); font-size: 1.1rem;
+    }
+    .footer-brand span { color: var(--dorado); }
+    .footer-links {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,.5);
+      font-size: .85rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--dorado); }
+    .footer-copy {
+      color: rgba(255,255,255,.3);
+      font-size: .78rem; text-align: center; width: 100%;
+    }
+
+    /* ══════════════════════════════════
+       MODAL
+    ══════════════════════════════════ */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--blanco); border-radius: 14px;
+      max-width: 520px; width: 100%;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      animation: scaleIn .3s ease;
+    }
+    .modal-img { height: 260px; }
+    .modal-body { padding: 2rem; }
+    .modal-body h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--azul); font-size: 1.6rem;
+      margin-bottom: .5rem;
+    }
+    .modal-body p { color: var(--gris); font-size: .92rem; margin-bottom: 1.2rem; }
+    .modal-close {
+      background: var(--azul); color: var(--blanco);
+      border: none; cursor: pointer;
+      padding: .65rem 1.6rem; border-radius: 4px;
+      font-family: 'Outfit', sans-serif; font-size: .9rem;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--azul-mid); }
+
+    /* ══════════════════════════════════
+       KEYFRAMES
+    ══════════════════════════════════ */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVIDAD
+    ══════════════════════════════════ */
+    @media (max-width: 900px) {
+      .grid-galeria {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; flex-direction: column; gap: 0; }
+      nav ul.open {
+        display: flex;
+        position: absolute; top: 68px; left: 0; right: 0;
+        background: var(--azul);
+        padding: 1rem 2rem 1.5rem;
+      }
+      nav ul a { display: block; padding: .6rem 0; font-size: 1rem; }
+      nav { position: relative; }
+      .menu-toggle { display: flex; }
+
+      .grid-galeria { grid-template-columns: 1fr; }
+
+      .mapa-wrapper { flex-direction: column; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<header>
+  <nav>
+    <div class="logo">
+      <span class="logo-flag">🇸🇻</span>
+      <span class="logo-text">El <span>Salvador</span></span>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="navMenu">
+      <li><a href="#galeria">Destinos</a></li>
+      <li><a href="#info">El País</a></li>
+      <li><a href="#mapa">Regiones</a></li>
+      <li><a href="#footer">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-badge">✦ Descubre Centroamérica</span>
+    <h1>Tierra de <em>Volcanes</em><br>y Maravillas</h1>
+    <p>Playas del Pacífico, volcanes majestuosos, pueblos coloniales y una gastronomía que enamora. El Salvador te espera.</p>
+    <a href="#galeria" class="btn-primary">Explorar Destinos →</a>
+  </div>
+</section>
+
+<!-- ══ GALERÍA ══ -->
+<section id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">✦ Destinos Destacados</span>
+      <h2 class="section-title">Lugares que Te Robarán el Aliento</h2>
+      <p class="section-lead">Desde la costa hasta las montañas, El Salvador concentra una diversidad única en el país más pequeño de Centroamérica.</p>
+    </div>
+    <div class="grid-galeria" id="galeriaGrid"></div>
+  </div>
+</section>
+
+<!-- ══ INFORMACIÓN ══ -->
+<section id="info">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">✦ Datos Esenciales</span>
+      <h2 class="section-title">Conoce El Salvador</h2>
+      <p class="section-lead">Todo lo que necesitas saber antes de tu viaje al corazón de Centroamérica.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🌏</div>
+        <h4>Ubicación</h4>
+        <p>América Central, costa del Pacífico. Limita con Guatemala, Honduras y el Océano Pacífico.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">👥</div>
+        <h4>Población</h4>
+        <p>Más de 6.5 millones de habitantes. Capital: San Salvador, la ciudad más dinámica de la región.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💰</div>
+        <h4>Moneda</h4>
+        <p>Dólar estadounidense (USD) y Bitcoin como monedas de curso legal oficial.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🌡️</div>
+        <h4>Clima</h4>
+        <p>Tropical. Temperatura promedio de 24°C. Temporada seca de noviembre a abril.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">✈️</div>
+        <h4>Acceso</h4>
+        <p>Aeropuerto Internacional de El Salvador (SAL) con vuelos directos a EE.UU., Latinoamérica y Europa.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🍽️</div>
+        <h4>Gastronomía</h4>
+        <p>Las pupusas, el plato nacional, junto con yuca frita, sopa de pata y atol shuco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAPA INTERACTIVO ══ -->
+<section id="mapa">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">✦ Mapa Interactivo</span>
+      <h2 class="section-title">Explora por Región</h2>
+      <p class="section-lead">Haz clic en una región para descubrir sus destinos y características principales.</p>
+    </div>
+    <div class="mapa-wrapper">
+      <div class="mapa-svg-wrap">
+        <!-- SVG simplificado de El Salvador dividido en zonas -->
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+          <rect width="500" height="280" fill="#EEF5F9"/>
+          <!-- Zona Occidental -->
+          <path id="svg-occidental"
+            d="M40,80 L160,60 L175,120 L140,160 L70,170 L40,130 Z"
+            fill="#C8DEE8" stroke="#FFF" stroke-width="3"
+            style="cursor:pointer;transition:fill .2s"/>
+          <!-- Zona Central -->
+          <path id="svg-central"
+            d="M160,60 L280,50 L295,130 L175,120 Z"
+            fill="#A8CCDC" stroke="#FFF" stroke-width="3"
+            style="cursor:pointer;transition:fill .2s"/>
+          <!-- Zona Paracentral -->
+          <path id="svg-paracentral"
+            d="M175,120 L295,130 L300,195 L140,160 Z"
+            fill="#88B8CC" stroke="#FFF" stroke-width="3"
+            style="cursor:pointer;transition:fill .2s"/>
+          <!-- Zona Oriental -->
+          <path id="svg-oriental"
+            d="M280,50 L430,70 L450,180 L300,195 L295,130 Z"
+            fill="#6AA4BC" stroke="#FFF" stroke-width="3"
+            style="cursor:pointer;transition:fill .2s"/>
+          <!-- Costa -->
+          <path id="svg-costa"
+            d="M40,130 L70,170 L140,160 L300,195 L450,180 L460,220 L30,215 Z"
+            fill="#4A8FA8" stroke="#FFF" stroke-width="3"
+            style="cursor:pointer;transition:fill .2s"/>
+          <!-- Labels -->
+          <text x="90" y="125" font-family="Outfit,sans-serif" font-size="13" fill="#003F5C" font-weight="600" text-anchor="middle">Occidental</text>
+          <text x="220" y="100" font-family="Outfit,sans-serif" font-size="13" fill="#003F5C" font-weight="600" text-anchor="middle">Central</text>
+          <text x="220" y="160" font-family="Outfit,sans-serif" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle">Paracentral</text>
+          <text x="370" y="130" font-family="Outfit,sans-serif" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle">Oriental</text>
+          <text x="240" y="205" font-family="Outfit,sans-serif" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle">Costa del Pacífico</text>
+          <!-- Océano -->
+          <text x="240" y="250" font-family="Playfair Display,serif" font-size="14" fill="#6AA4BC" font-style="italic" text-anchor="middle">Océano Pacífico</text>
+        </svg>
+      </div>
+      <div class="mapa-info" id="mapaInfo">
+        <button class="region-btn" data-region="occidental">
+          <span class="dot" style="background:#C8DEE8;border:2px solid #003F5C"></span>
+          Zona Occidental
+        </button>
+        <button class="region-btn" data-region="central">
+          <span class="dot" style="background:#A8CCDC;border:2px solid #003F5C"></span>
+          Zona Central
+        </button>
+        <button class="region-btn" data-region="paracentral">
+          <span class="dot" style="background:#88B8CC;border:2px solid #003F5C"></span>
+          Zona Paracentral
+        </button>
+        <button class="region-btn" data-region="oriental">
+          <span class="dot" style="background:#6AA4BC;border:2px solid #003F5C"></span>
+          Zona Oriental
+        </button>
+        <button class="region-btn" data-region="costa">
+          <span class="dot" style="background:#4A8FA8;border:2px solid #003F5C"></span>
+          Costa del Pacífico
+        </button>
+        <div class="region-detail" id="regionDetail">
+          <h4>Selecciona una región</h4>
+          <p>Haz clic en cualquier zona del mapa o en un botón de la lista para conocer más sobre esa región.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">🇸🇻 El <span>Salvador</span> — Tierra de Volcanes</div>
+    <nav class="footer-links">
+      <a href="#galeria">Destinos</a>
+      <a href="#info">El País</a>
+      <a href="#mapa">Regiones</a>
+    </nav>
+    <p class="footer-copy">© 2026 · Proyecto académico de turismo · Hecho con ❤️ en El Salvador</p>
+  </div>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-img">
+      <img id="modalImg" src="" alt="" />
+    </div>
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <button class="modal-close" id="modalClose">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Datos de destinos ── */
+  const destinos = [
+    {
+      nombre: "Lago de Coatepeque",
+      tipo: "Naturaleza",
+      img: "https://images.unsplash.com/photo-1618588507085-c79565432917?w=600&q=80",
+      desc: "Lago volcánico de aguas cristalinas rodeado de montañas. Ideal para kayak, pesca y relajarse frente a un paisaje mágico.",
+      rating: "4.9 ★",
+      region: "Occidental"
+    },
+    {
+      nombre: "Ruta de las Flores",
+      tipo: "Cultura",
+      img: "https://images.unsplash.com/photo-1536515733604-fce2e6e43c5f?w=600&q=80",
+      desc: "Recorrido por pueblos coloniales como Nahuizalco, Juayúa y Apaneca, famosos por sus festivales gastronómicos y artesanías.",
+      rating: "4.8 ★",
+      region: "Occidental"
+    },
+    {
+      nombre: "Cerro Verde y Volcán Izalco",
+      tipo: "Aventura",
+      img: "https://images.unsplash.com/photo-1598887142487-3c854a0b9d4f?w=600&q=80",
+      desc: "El 'Faro del Pacífico' ofrece vistas impresionantes desde 1,910 msnm. El Parque Nacional Cerro Verde es ideal para senderismo.",
+      rating: "4.9 ★",
+      region: "Occidental"
+    },
+    {
+      nombre: "El Tunco",
+      tipo: "Playa",
+      img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+      desc: "Vibrante pueblo costero conocido por sus olas perfectas para el surf, la atmósfera bohemia y los atardeceres espectaculares.",
+      rating: "4.7 ★",
+      region: "Costa"
+    },
+    {
+      nombre: "San Miguel Arcángel",
+      tipo: "Cultura",
+      img: "https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=600&q=80",
+      desc: "La ciudad oriental por excelencia, sede del Carnaval más grande del país y puerta de entrada a las playas del este.",
+      rating: "4.5 ★",
+      region: "Oriental"
+    },
+    {
+      nombre: "Suchitoto",
+      tipo: "Historia",
+      img: "https://images.unsplash.com/photo-1590955256535-4e766b8c2c6e?w=600&q=80",
+      desc: "Ciudad colonial declarada Patrimonio de la Nación. Sus calles empedradas, iglesias barrocas y el Lago Suchitlán la hacen única.",
+      rating: "4.8 ★",
+      region: "Central"
+    }
+  ];
+
+  /* ── Renderizar tarjetas ── */
+  const grid = document.getElementById('galeriaGrid');
+  destinos.forEach((d, i) => {
+    grid.innerHTML += `
+      <div class="card" data-index="${i}">
+        <div class="card-img">
+          <img src="${d.img}" alt="${d.nombre}" loading="lazy"/>
+          <span class="card-badge">${d.tipo}</span>
+        </div>
+        <div class="card-body">
+          <h3>${d.nombre}</h3>
+          <p>${d.desc.slice(0, 90)}…</p>
+        </div>
+        <div class="card-footer">
+          <span class="rating">${d.rating}</span>
+          <button onclick="abrirModal(${i})">Ver más</button>
+        </div>
+      </div>`;
+  });
+
+  /* ── Modal ── */
+  const overlay = document.getElementById('modalOverlay');
+  function abrirModal(i) {
+    const d = destinos[i];
+    document.getElementById('modalImg').src = d.img;
+    document.getElementById('modalImg').alt = d.nombre;
+    document.getElementById('modalTitle').textContent = d.nombre;
+    document.getElementById('modalDesc').textContent = d.desc;
+    overlay.classList.add('open');
+  }
+  document.getElementById('modalClose').onclick = () => overlay.classList.remove('open');
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+  /* ── Mapa interactivo ── */
+  const regiones = {
+    occidental:  { nombre: "Zona Occidental", desc: "Hogar de la Ruta de las Flores, el Lago de Coatepeque y el Parque Nacional Cerro Verde. La región más visitada por su riqueza natural y cafetera.", color: "#C8DEE8" },
+    central:     { nombre: "Zona Central",     desc: "Aquí está San Salvador, la capital. También Suchitoto, ciudad colonial declarada Patrimonio, y el volcán San Salvador.", color: "#A8CCDC" },
+    paracentral: { nombre: "Zona Paracentral", desc: "Conocida por la Laguna de Ilopango y el Valle de San Andrés. Sus playas en La Paz atraen a surfistas de todo el mundo.", color: "#88B8CC" },
+    oriental:    { nombre: "Zona Oriental",    desc: "San Miguel, segunda ciudad del país y sede del Carnaval. La isla de Meanguera y el Golfo de Fonseca son joyas ocultas.", color: "#6AA4BC" },
+    costa:       { nombre: "Costa del Pacífico", desc: "Más de 300 km de playas: El Tunco, El Zonte, Los Cobanos y Barra de Santiago. Paraíso del surf y los manglares.", color: "#4A8FA8" }
+  };
+
+  const detail   = document.getElementById('regionDetail');
+  const regionBtns = document.querySelectorAll('.region-btn');
+  const svgPaths = document.querySelectorAll('[id^="svg-"]');
+
+  function activarRegion(key) {
+    const r = regiones[key];
+    if (!r) return;
+    detail.innerHTML = `<h4>${r.nombre}</h4><p>${r.desc}</p>`;
+    regionBtns.forEach(b => b.classList.toggle('active', b.dataset.region === key));
+    svgPaths.forEach(p => {
+      p.style.fill = p.id === `svg-${key}` ? '#E8A838' : regiones[p.id.replace('svg-', '')]?.color || '#C8DEE8';
+    });
+  }
+
+  regionBtns.forEach(btn => btn.addEventListener('click', () => activarRegion(btn.dataset.region)));
+  svgPaths.forEach(p  => p.addEventListener('click',  () => activarRegion(p.id.replace('svg-', ''))));
+
+  /* ── Hamburger ── */
+  const toggle  = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    navMenu.classList.toggle('open');
+  });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    toggle.classList.remove('open');
+    navMenu.classList.remove('open');
+  }));
+</script>
+</body>
+</html>
